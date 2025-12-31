@@ -48,6 +48,7 @@
             - Features:
                 - Can be nested
                 - Can be re-used
+                
             - Function component syntax: 
                 function Component1() {
                     return(
@@ -55,8 +56,17 @@
                     )
                 }
                 - Component name should be in PascalCase
-                - Components returns jsx
+                - Components returns JSX
                     - JSX: JavaScript + XML (JavaScript in disguise)
+                         - To use variable values/expression results within JSX, use {}
+                    - JSX/HTML differences:
+                        - className for "class" attribute
+                        - Singleton tags need mandatory syntax 
+                        - <singleton />
+                        - <singleton></singleton>
+                        - true, false, undefined and null don't render anything
+
+
                 - To use a component in the parent component
                     - First step: Import it
                     - Syntax:
