@@ -6,15 +6,15 @@ function loadDefaultVideos() {
 }
 window.addEventListener("DOMContentLoaded", loadDefaultVideos);
 
-//Please don't expose API Key
-const API_KEY = "";
-
+//API Key is now hidden in server function
 async function searchYTVideos() {
   const searchText = document.getElementById("search-text").value;
-  const API_URL = `https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&part=snippet&q=${searchText}&type=video&maxResults=20`;
+
+  // Call Netlify function instead of Youtube API directly
+  const functionURL = `/.netlify/functions/youtube-api?q=${encodeURIComponent(searchText)}&maxResults=20`;
 
   try {
-    const res = await fetch(API_URL);
+    const res = await fetch(functionURL);
     const data = await res.json();
     displayVideos(data);
   } catch (error) {
@@ -35,7 +35,7 @@ function displayVideos(data) {
       "col-sm-12",
       "text-center",
       "mb-2",
-      "p-6"
+      "p-6",
     );
 
     const iframe = document.createElement("iframe");
